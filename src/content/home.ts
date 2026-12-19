@@ -18,8 +18,9 @@ export const QUESTIONS: Question[] = [
   { who: STUDENT, question: "What if I change my mind?", answer: "People do. Ask about the transfer and refund rules before you pay, and get the answer in writing." },
 ];
 
+/** Ticks are saved by id. Change the text freely, but keep each id the same. */
 export const STEPS = [
-  { title: "The course", line: "Sort this first. Everything else depends on it.", items: ["Pick two or three courses you'd actually enjoy", "Read the entry rules on each official page", "Check the degree is recognised where you want to work"] },
-  { title: "The money", line: "Sit down together for this one.", items: ["Add up tuition, rent, food, travel and insurance", "Agree who pays for what", "Keep some aside for surprises"] },
-  { title: "The papers", line: "It's dull, but this is where delays happen.", items: ["Check how long your passport is valid", "Collect your certificates and transcripts", "Read the current visa steps on the official site"] },
+  { title: "The course", line: "Sort this first. Everything else depends on it.", items: [{ id: "pick-courses", text: "Pick two or three courses you'd actually enjoy" }, { id: "entry-rules", text: "Read the entry rules on each official page" }, { id: "degree-recognised", text: "Check the degree is recognised where you want to work" }] },
+  { title: "The money", line: "Sit down together for this one.", items: [{ id: "total-cost", text: "Add up tuition, rent, food, travel and insurance" }, { id: "who-pays", text: "Agree who pays for what" }, { id: "surprise-fund", text: "Keep some aside for surprises" }] },
+  { title: "The papers", line: "It's dull, but this is where delays happen.", items: [{ id: "passport-valid", text: "Check how long your passport is valid" }, { id: "certificates", text: "Collect your certificates and transcripts" }, { id: "visa-steps", text: "Read the current visa steps on the official site" }] },
 ];

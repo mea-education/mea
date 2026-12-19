@@ -1,10 +1,12 @@
 "use client";
 
-import { useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { STEPS } from "@/content/home";
+import { addTicks, loadTicks, removeTick } from "@/lib/checklist";
 import { motionOn } from "@/lib/dom";
+import { getSupabase } from "@/lib/supabase";
 
-/* Ticks live in localStorage, with a copy in memory for browsers that block it. */
+/* Logged out: ticks live in localStorage, with a copy in memory for browsers that block it. */
 const KEY = "mea-checklist";
 let memory = "{}";
 const listeners = new Set<() => void>();
@@ -25,7 +27,8 @@ const parse = (raw: string): Record<string, boolean> => {
   try { return JSON.parse(raw) || {}; } catch { return {}; }
 };
 
-const IDS = STEPS.flatMap((step, s) => step.items.map((_, i) => `s${s}-${i}`));
+const IDS = STEPS.flatMap((step) => step.items.map((item) => item.id));
+const guestTicks = () => { const done = parse(read()); return IDS.filter((id) => done[id]); };
 const CONFETTI = ["#E5412D", "#F2B705", "#FFF4E8", "#141414"];
 
 function burst(el: HTMLElement, n: number) {
@@ -46,14 +49,68 @@ function burst(el: HTMLElement, n: number) {
   }
 }
 
+type Account = { userId: string; ticks: Set<string> };
+
 export function Checklist() {
-  const done = parse(useSyncExternalStore(subscribe, read, () => "{}"));
-  const count = IDS.filter((id) => done[id]).length;
+  const guest = parse(useSyncExternalStore(subscribe, read, () => "{}"));
+  const [account, setAccount] = useState<Account | null>(null);
+  const [problem, setProblem] = useState("");
+  const saving = useRef(Promise.resolve());
+  const isDone = (id: string) => (account ? account.ticks.has(id) : !!guest[id]);
+  const count = IDS.filter(isDone).length;
+
+  /* Logged in: use the account's ticks, and move any made on this device into the account. */
+  useEffect(() => {
+    const db = getSupabase();
+    if (!db) return;
+    let active = true;
+    (async () => {
+      const { data: { session } } = await db.auth.getSession();
+      if (!active) return;
+      if (!session) return setAccount(null);
+      const userId = session.user.id;
+      const ticks = await loadTicks(db, userId);
+      /* Loop, in case something is ticked while the last batch is being saved */
+      for (;;) {
+        if (!active) return;
+        const extra = guestTicks().filter((id) => !ticks.has(id));
+        if (!extra.length) break;
+        await addTicks(db, userId, extra);
+        extra.forEach((id) => ticks.add(id));
+      }
+      setAccount({ userId, ticks });
+      write("{}");
+    })().catch(() => {
+      if (active) setProblem("We couldn't load your saved checklist. Your ticks will stay on this device for now.");
+    });
+    return () => { active = false; };
+  }, []);
+
+  const setTick = (id: string, on: boolean) =>
+    setAccount((a) => {
+      if (!a) return a;
+      const ticks = new Set(a.ticks);
+      if (on) ticks.add(id); else ticks.delete(id);
+      return { ...a, ticks };
+    });
 
   const toggle = (id: string, box: HTMLInputElement) => {
-    const next = { ...done, [id]: box.checked };
-    write(JSON.stringify(next));
-    if (box.checked) burst(box, IDS.every((k) => next[k]) ? 120 : 12);
+    const on = box.checked;
+    if (on) burst(box, IDS.every((k) => k === id || isDone(k)) ? 120 : 12);
+    if (!account) return write(JSON.stringify({ ...guest, [id]: on }));
+
+    setTick(id, on);
+    setProblem("");
+    /* One save at a time, so a quick tick and untick arrive in order */
+    saving.current = saving.current.then(async () => {
+      try {
+        const db = getSupabase()!;
+        await (on ? addTicks(db, account.userId, [id]) : removeTick(db, account.userId, id));
+      } catch {
+        setTick(id, !on);
+        setProblem("We couldn't save that. Check your internet and try again.");
+      }
+    });
   };
 
   return (
@@ -61,22 +118,19 @@ export function Checklist() {
       <div className="wrap">
         <p className="label">Before you apply</p>
         <h2>Sort three things first</h2>
-        <p className="lead">Start at the top and tick things off as you go. Your ticks stay saved on this device.</p>
+        <p className="lead">Start at the top and tick things off as you go. {account ? "Your ticks are saved to your account." : "Your ticks stay saved on this device."}</p>
         <ol className="steps" id="steps">
           {STEPS.map(({ title, line, items }, s) => (
             <li key={title} style={{ "--i": s } as CSSProperties}>
               <div className={s === 1 ? "sheet" : "sheet dark"}>
                 <div className="l"><div><h3>{title}</h3><p>{line}</p></div><span className="n">Step {s + 1} of {STEPS.length}</span></div>
                 <div className="ticks">
-                  {items.map((text, i) => {
-                    const id = `s${s}-${i}`;
-                    return (
+                  {items.map(({ id, text }) => (
                       <label key={id} className="tick">
-                        <input type="checkbox" id={id} checked={!!done[id]} onChange={(e) => toggle(id, e.currentTarget)} />
+                        <input type="checkbox" id={id} checked={isDone(id)} onChange={(e) => toggle(id, e.currentTarget)} />
                         <span>{text}</span>
                       </label>
-                    );
-                  })}
+                  ))}
                 </div>
               </div>
             </li>
@@ -86,6 +140,7 @@ export function Checklist() {
           <span aria-live="polite">{count === IDS.length ? "All sorted. Nice work." : `${count} of ${IDS.length} sorted`}</span>
           <span className="track" aria-hidden="true"><i style={{ width: `${(count / IDS.length) * 100}%` }} /></span>
         </div>
+        <p className={problem ? "lead" : undefined} role="status">{problem}</p>
       </div>
     </section>
   );

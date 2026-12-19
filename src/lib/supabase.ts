@@ -14,7 +14,7 @@ function isOldSecret(k: string) {
 
 export const setupError =
   !url || !key
-    ? "This is a design preview, so login is off here."
+    ? "Login is not available right now. Please try again later."
     : /^(sb_secret_|sk_|rk_)/.test(key) || isOldSecret(key)
       ? "The Supabase key in your environment is a secret key. Remove it, replace that key in your dashboard, and use the publishable key."
       : "";

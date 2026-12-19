@@ -1,3 +1,21 @@
+# Project rules (from the project owner, always follow)
+
+## Git and GitHub: the owner does this manually
+
+- Never run `git commit` or `git push`, and never change GitHub in any other way (pull requests, merges, branches, tags, settings).
+- Prepare the commit message and the commands, and give them to the owner to run.
+- Read-only commands such as `git status`, `git diff` and `git log` are fine.
+
+## Database (Supabase): read only
+
+- Never create, update or delete anything in the database: no data, tables, policies, functions, users or storage.
+- Never seed data, and never create or run migrations.
+- Only read from the database.
+- When a change is needed, write the SQL script and give it to the owner. The owner runs it in the Supabase SQL Editor.
+- This also covers indirect writes, such as test sign-ups, scripts, or app code run against the real project.
+
+An earlier approval does not carry over. These rules stay in force until the owner changes them.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
