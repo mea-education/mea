@@ -16,6 +16,14 @@
 
 An earlier approval does not carry over. These rules stay in force until the owner changes them.
 
+## Architecture: hybrid feature-based
+
+- `src/app/` holds routes only: load data, then put feature components together.
+- `src/features/<name>/` owns everything for one feature. Other code imports it only through its `index.ts`.
+- `src/shared/` holds code used everywhere and never imports from `src/features/`.
+- Browser code imports catalog helpers from `@/features/catalog`; only server code imports `@/features/catalog/server`.
+- Prepared SQL for the owner goes in `database/`, numbered in run order. Never run it.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

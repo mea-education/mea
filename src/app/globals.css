@@ -1,9 +1,14 @@
 @import "tailwindcss";
-@import "../styles/home.css";
+@import "../shared/styles/design.css" layer(components);
 
 /* Montserrat, SIL Open Font License 1.1. Self-hosted. */
 @font-face{font-family:Montserrat;font-style:normal;font-weight:500 800;font-display:swap;src:url(/fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Montserrat;font-style:normal;font-weight:500 800;font-display:swap;src:url(/fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* DM Serif Display, SIL Open Font License 1.1. Self-hosted. Used for big headings, to match the logo. */
+@font-face{font-family:"DM Serif Display";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"DM Serif Display";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Serif Display";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* Brand tokens: also available as bg-tomato, text-ink, shadow-soft, ease-spring... */
 @theme static {
@@ -11,7 +16,15 @@
   --color-gold: #F2B705;
   --color-cream: #FFF4E8;
   --color-ink: #141414;
+  /* Soft tints and a warm border, for calm backgrounds and lines */
+  --color-tomato-50: #FDECE9;
+  --color-tomato-600: #CF3823; /* buttons and small red text: passes contrast */
+  --color-tomato-700: #B92E1C;
+  --color-gold-50: #FEF6DA;
+  --color-line: #EADFD2;
+  --color-muted: #5C5650;
   --font-sans: Montserrat, "DM Sans", Inter, sans-serif;
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
   --shadow-soft: 0 12px 32px rgb(20 20 20 / .07);
   --shadow-bar: 0 10px 34px rgb(20 20 20 / .13);
   --ease-spring: cubic-bezier(.2, 1.5, .4, 1);
