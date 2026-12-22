@@ -58,11 +58,11 @@
   h1 .w{display:inline-block}
   h1 .row+.row{color:var(--color-tomato);font-style:italic}
   .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-  .box{background:var(--color-tomato);border-radius:clamp(28px,3.2vw,44px);color:var(--color-cream);isolation:isolate;height:clamp(430px,calc(100svh - 250px),500px);position:relative;overflow:hidden;overflow:clip;display:flex;flex-direction:column}
+  .box{background:var(--color-tomato-600);border-radius:clamp(28px,3.2vw,44px);color:var(--color-cream);isolation:isolate;height:clamp(430px,calc(100svh - 250px),500px);position:relative;overflow:hidden;overflow:clip;display:flex;flex-direction:column}
   .box .head{padding:30px 34px 0}
-  .box .head span{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+  .box .head span{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff}
   .box .head h2{margin-top:10px;font-size:clamp(28px,2.6vw,36px);color:#fff}
-  .box .head p{margin-top:8px;font-size:16px;opacity:.88}
+  .box .head p{margin-top:8px;font-size:16px;color:#fff}
   .pile{flex:1;display:flex;flex-wrap:wrap;align-content:flex-end;gap:8px;padding:20px}
   .ask{border-radius:999px;font-weight:700;font-size:16px;line-height:1.1;min-height:46px;padding:.75em 1.15em;white-space:nowrap;background:var(--color-cream);color:var(--color-ink);user-select:none;-webkit-user-select:none}
   .ask:nth-child(3n+2){background:var(--color-ink);color:var(--color-cream)}
@@ -89,8 +89,8 @@
 
   /* Topic cards with moving scenes */
   .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:44px}
-  .topic{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--out)}
-  .topic:hover{transform:translateY(-6px)}
+  /* Topic cards are information, not links, so they don't move on hover */
+  .topic{padding:0;overflow:hidden;display:flex;flex-direction:column}
   .topic .txt{padding:clamp(22px,2.2vw,32px)}
   .topic p{margin-top:6px;color:var(--color-muted)}
   .scene{height:clamp(230px,22vw,300px);position:relative;overflow:hidden}
@@ -216,14 +216,13 @@
 
 /* Motion */
 .motion h1 .w{animation:rise .8s var(--out) both;animation-delay:calc(var(--n)*70ms)}
-.motion .hero .chip,.motion .hero .lead,.motion .hero .btns{animation:up .7s .35s var(--out) backwards}
+/* The intro paragraph is the largest thing on a phone screen, so it shows at once (fast first paint) */
+.motion .hero .chip,.motion .hero .btns{animation:up .7s .35s var(--out) backwards}
 .motion .box{animation:grow .7s .1s var(--out) backwards}
 @keyframes rise{from{transform:translateY(120%) rotate(5deg)}}
 @keyframes grow{from{transform:scale(.88);opacity:0}}
 .motion .pop{opacity:0;transform:translateY(34px)}
 .motion .pop.seen{opacity:1;transform:none;transition:opacity .6s var(--out),transform .7s var(--out);transition-delay:calc(var(--d,0)*90ms)}
-.motion .topic.pop.done{transition:transform .5s var(--out);transition-delay:0s}
-.motion .topic.pop.done:hover{transform:translateY(-6px)}
 .motion .pop.seen .tile svg{animation:tip .7s calc(.25s + var(--d,0)*90ms) var(--spring) backwards}
 @keyframes tip{from{transform:scale(0) rotate(-50deg)}}
 .motion .live .ball{animation:hop 4.5s infinite}

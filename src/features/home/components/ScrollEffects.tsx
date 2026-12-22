@@ -38,7 +38,6 @@ export function ScrollEffects() {
       e.target.classList.add("seen");
       const n = e.target.querySelector<HTMLElement>("[data-to]");
       if (n) count(n);
-      setTimeout(() => e.target.classList.add("done"), 1300);
     }), { threshold: 0.15 });
     $$(".pop:not(.seen)").forEach((p) => {
       const group = [...p.parentElement!.children].filter((x) => x.classList.contains("pop"));

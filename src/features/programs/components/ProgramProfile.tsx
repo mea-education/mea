@@ -51,7 +51,7 @@ export function ProgramProfile({ program: p, universities }: { program: Program;
               <p className="lead">{universities.length} {universities.length === 1 ? "university teaches" : "universities teach"} {p.name.toLowerCase()} in our list. Check each one for the exact course and entry rules.</p>
               {groups.map(({ type, list }) => (
                 <div key={type} className="mt-10">
-                  <h3 className="text-xl">{UNI_TYPES[type].plural} <span className="text-ink/45">({list.length})</span></h3>
+                  <h3 className="text-xl">{UNI_TYPES[type].plural} <span className="text-ink/65">({list.length})</span></h3>
                   <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {list.map((u) => <li key={u.id} className="grid"><UniversityCard university={u} /></li>)}
                   </ul>

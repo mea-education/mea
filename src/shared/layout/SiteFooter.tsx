@@ -6,7 +6,7 @@ export function SiteFooter() {
   return (
     <footer className="dark">
       <div className="wrap">
-        <div><Image src="/logos/logo-d.png" width={466} height={312} alt="Malaysia Education Advisory" /><p>Independent guidance on studying in Malaysia, for students and their parents.</p>
+        <div><Image src="/logos/logo-d.png" width={190} height={127} alt="Malaysia Education Advisory" /><p>Independent guidance on studying in Malaysia, for students and their parents.</p>
           {(SITE.contactEmail || SITE.whatsappLink) && (
             <p className="contact">
               {SITE.contactEmail && <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>}

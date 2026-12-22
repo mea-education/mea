@@ -52,7 +52,7 @@ export function UniversityProfile({ university: u, programs }: { university: Uni
             <dl className="grid">
               {facts.map(({ term, value }) => (
                 <div key={term} className="flex justify-between gap-6 border-b-2 border-cream py-3 last:border-0">
-                  <dt className="font-semibold text-ink/60">{term}</dt>
+                  <dt className="font-semibold text-ink/65">{term}</dt>
                   <dd className="text-right font-bold">{value}</dd>
                 </div>
               ))}

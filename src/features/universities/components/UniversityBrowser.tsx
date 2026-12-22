@@ -34,7 +34,7 @@ export function UniversityBrowser({ items, programs }: { items: Item[]; programs
         <Select label="Rough cost" value={f.cost} onChange={pick("cost")} options={[{ value: "", label: "Any cost" }, ...Object.entries(PRICE_TIERS).map(([value, label]) => ({ value, label: `${label} cost${value === "3" ? "" : " or less"}`, short: value === "3" ? undefined : `${label} or less` }))]} />
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p aria-live="polite" className="font-bold">{shown.length} {shown.length === 1 ? "university" : "universities"}</p>
+        <h2 aria-live="polite" className="font-sans text-base leading-normal font-bold tracking-normal">{shown.length} {shown.length === 1 ? "university" : "universities"}</h2>
         {filtered && <button type="button" onClick={() => setF(BLANK)} className="font-bold underline underline-offset-4">Clear filters</button>}
       </div>
       {shown.length ? (
@@ -46,7 +46,7 @@ export function UniversityBrowser({ items, programs }: { items: Item[]; programs
           {items.length ? "Try fewer filters, or ask us: we know places that aren't listed yet." : "We're adding universities now. Ask us in the meantime."}
         </EmptyState>
       )}
-      <p className="mt-8 text-[15px] text-ink/60">The cost guide is a rough comparison for a typical bachelor&apos;s degree, not a fee. Always check current fees with the university.</p>
+      <p className="mt-8 text-[15px] text-ink/65">The cost guide is a rough comparison for a typical bachelor&apos;s degree, not a fee. Always check current fees with the university.</p>
     </>
   );
 }

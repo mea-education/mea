@@ -13,16 +13,16 @@ export function ConsultSection({ interest, quiz, title = "Tell us what you're pl
 }) {
   return (
     <section id="consult" className="pt-[clamp(32px,4vw,56px)]">
-      <div className="inset dark bg-tomato">
+      <div className="inset dark bg-tomato-600 text-white">
         <div className="grid items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
           <div className="lg:sticky lg:top-32">
             <p className="label">Book a consultation</p>
             <h2>{title}</h2>
-            <p className="lead">{lead ?? "Share a few details and an adviser will get back to you. No pressure, and no promises we can't keep."}</p>
+            <p className="lead opacity-100">{lead ?? "Share a few details and an adviser will get back to you. No pressure, and no promises we can't keep."}</p>
             <ul className="mt-8 grid gap-3.5">
               {POINTS.map((p) => (
                 <li key={p} className="flex items-center gap-3 text-lg font-bold">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-cream text-tomato"><Check size={18} strokeWidth={3} /></span>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-cream text-tomato-600"><Check size={18} strokeWidth={3} /></span>
                   {p}
                 </li>
               ))}

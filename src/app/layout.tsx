@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@/shared/config/site";
 import { SiteFooter } from "@/shared/layout/SiteFooter";
 import { SiteHeader } from "@/shared/layout/SiteHeader";
@@ -33,6 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main">{children}</main>
           <SiteFooter />
           <WhatsAppButton />
+          {/* Cookie-free visit counts. Only reports on Vercel; does nothing locally. */}
+          <Analytics />
         </div>
       </body>
     </html>

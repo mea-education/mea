@@ -62,7 +62,7 @@ export function FindUni({ catalog }: { catalog: Catalog }) {
                         <span className={`grid size-7 shrink-0 place-items-center rounded-full border-2 ${on ? "border-gold bg-gold text-ink" : "border-ink/25 bg-white group-hover:border-ink/50"}`}>{on && <Check size={15} strokeWidth={3.5} />}</span>
                         <span>
                           <span className="block font-bold">{o.label}</span>
-                          {o.hint && <span className={`block text-[15px] ${on ? "text-cream/75" : "text-ink/60"}`}>{o.hint}</span>}
+                          {o.hint && <span className={`block text-[15px] ${on ? "text-cream/75" : "text-ink/65"}`}>{o.hint}</span>}
                         </span>
                       </label>
                     );
@@ -90,7 +90,7 @@ export function FindUni({ catalog }: { catalog: Catalog }) {
                   <li key={u.id} className="group relative flex gap-5 rounded-3xl bg-white p-[clamp(20px,2.4vw,32px)] shadow-soft transition hover:-translate-y-1">
                     <span className={`grid size-12 shrink-0 place-items-center rounded-full text-lg font-bold ${i === 0 ? "bg-gold" : "bg-cream"}`}>{i + 1}</span>
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2"><Badge>{UNI_TYPES[u.type].short}</Badge><span className="text-[14px] font-semibold text-ink/55">{place(u)}</span></div>
+                      <div className="flex flex-wrap items-center gap-2"><Badge>{UNI_TYPES[u.type].short}</Badge><span className="text-[14px] font-semibold text-ink/65">{place(u)}</span></div>
                       <h3 className="mt-2.5"><Link href={`/universities/${u.slug}`} className="after:absolute after:inset-0 after:rounded-3xl">{u.name}</Link></h3>
                       <ul className="mt-3 grid gap-1.5 text-[15px] font-semibold">
                         {reasons.map((r) => <li key={r} className="flex items-start gap-2"><Check size={18} strokeWidth={3} className="mt-0.5 shrink-0 text-[#1F7A4D]" />{r}</li>)}

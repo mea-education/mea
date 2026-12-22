@@ -25,6 +25,14 @@ npm run dev
 
 Open http://localhost:3000.
 
+Other commands:
+
+```bash
+npm test        # unit tests (form checks, quiz matching, dropdown, 404 proxy)
+npm run lint
+npm run build   # stop `npm run dev` first: both use the .next folder
+```
+
 ## Set up the database
 
 Run the scripts in [`database/`](database/README.md) in the Supabase SQL Editor, in order.
@@ -55,14 +63,17 @@ src/
     programs/     Program cards, list, profile page, home section
     find-uni/     Quiz questions, matching rules, quiz screens, home section
     leads/        Consultation form, its server action, checks, email and spam check
-  shared/     Used everywhere: config, header and footer, UI pieces, styles, Supabase client
+  shared/     Used everywhere: config, header and footer, UI pieces, styles, Supabase client, share image fonts
+  proxy.ts    Returns a real 404 for unknown university and program links
 ```
+
+Also: `app/opengraph-image.tsx` draws the picture shown when the site is shared, `next.config.ts` sets the security headers (update its Content-Security-Policy if you add an outside script or service), and visitor stats come from Vercel Web Analytics (it only counts once the site is deployed on Vercel with Analytics turned on).
 
 Rules:
 
 1. `shared/` never imports from `features/`.
 2. Import another feature only through its `index.ts`, e.g. `@/features/universities`.
-3. Browser code imports catalog helpers from `@/features/catalog`; only server code uses `@/features/catalog/server`.
+3. Browser code imports catalog helpers from `@/features/catalog`; only server code uses `@/features/catalog/server`. Only `proxy.ts` uses `@/features/catalog/slugs`.
 
 ## Where to change things
 

@@ -7,6 +7,14 @@ import { ConsultSection } from "@/features/leads";
 import { UniversityProfile } from "@/features/universities";
 import { ProfileSkeleton } from "@/shared/ui/ProfileSkeleton";
 
+/** Build every published page ahead of time, so its content is in the first HTML.
+ *  Slugs added later still render on request. At least one param is required, so a
+ *  placeholder (which shows "not found") is used if the catalog could not load. */
+export async function generateStaticParams() {
+  const slugs = (await getCatalog()).universities.map((x) => ({ slug: x.slug }));
+  return slugs.length ? slugs : [{ slug: "__none__" }];
+}
+
 export async function generateMetadata({ params }: PageProps<"/universities/[slug]">): Promise<Metadata> {
   const u = findUniversity(await getCatalog(), (await params).slug);
   if (!u) return { title: "University not found", robots: { index: false } };

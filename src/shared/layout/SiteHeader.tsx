@@ -61,7 +61,7 @@ export function SiteHeader() {
     <header ref={header}>
       <div className="bar">
         <Link href="/" aria-label="Malaysia Education Advisory, home">
-          <Image className="long" src="/logos/logo-f.png" width={1000} height={87} alt="" loading="eager" />
+          <Image className="long" src="/logos/logo-f.png" width={290} height={25} alt="" loading="eager" />
         </Link>
         <button ref={menu} type="button" className="btn ink" id="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}

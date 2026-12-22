@@ -23,7 +23,7 @@ export async function notifyTeam(lead: Lead) {
     lead.message ?? "-",
   ];
   if (lead.quiz) lines.push("", "Find your uni answers:", ...Object.entries(lead.quiz).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : String(v)}`));
-  lines.push("", `Sent from: ${SITE.url}${lead.source_page ?? ""}`, "All leads are in Supabase: Table Editor > leads.");
+  lines.push("", `Sent from: ${SITE.url}${lead.source_page ?? ""}`);
 
   try {
     const res = await fetch("https://api.resend.com/emails", {

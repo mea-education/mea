@@ -1,8 +1,9 @@
-/** Placeholder while a university or program page loads */
+/** Placeholder while a university or program page loads. At least one screen tall, so the
+    footer stays out of view and nothing jumps when the real page arrives. */
 export function ProfileSkeleton() {
   const bar = "rounded-full bg-ink/[.07] animate-pulse";
   return (
-    <section className="pt-[clamp(28px,4vw,56px)]" aria-busy="true" aria-label="Loading">
+    <section className="min-h-[100svh] pt-[clamp(28px,4vw,56px)]" aria-busy="true" aria-label="Loading">
       <div className="wrap">
         <div className={`h-4 w-56 ${bar}`} />
         <div className={`mt-12 h-14 w-[min(640px,90%)] ${bar}`} />

@@ -9,13 +9,13 @@ import { LIMITS, STUDY_LEVELS, type LeadField, type LeadState } from "../fields"
 import { Turnstile } from "./Turnstile";
 
 const input =
-  "w-full min-h-[54px] rounded-2xl border-2 border-ink/15 bg-white px-[18px] py-2.5 text-[17px] font-medium text-ink outline-none transition-colors placeholder:text-ink/45 hover:border-ink/30 focus:border-ink aria-[invalid=true]:border-[#C2261A]";
+  "w-full min-h-[54px] rounded-2xl border-2 border-ink/15 bg-white px-[18px] py-2.5 text-[17px] font-medium text-ink outline-none transition-colors placeholder:text-ink/60 hover:border-ink/30 focus:border-ink aria-[invalid=true]:border-[#C2261A]";
 
 function Field({ name, label, hint, error, children }: { name: LeadField; label: string; hint?: string; error?: string; children: ReactNode }) {
   return (
     <div className="grid content-start gap-2">
       <label htmlFor={`lead-${name}`} className="text-[15px] font-bold">
-        {label} {hint && <span className="font-semibold text-ink/55">{hint}</span>}
+        {label} {hint && <span className="font-semibold text-ink/65">{hint}</span>}
       </label>
       {children}
       {error && <p id={`lead-${name}-error`} className="flex items-start gap-1.5 text-[15px] font-semibold text-[#B3261E]"><Alert size={18} className="mt-0.5 shrink-0" />{error}</p>}

@@ -23,7 +23,7 @@ export function ProgramBrowser({ items }: { items: { program: Program; universit
         <Select label="Study level" value={level} onChange={setLevel} options={[{ value: "", label: "All levels" }, ...LEVELS.map((l) => ({ value: l.id, label: l.label }))]} />
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p aria-live="polite" className="font-bold">{shown.length} {shown.length === 1 ? "program" : "programs"}</p>
+        <h2 aria-live="polite" className="font-sans text-base leading-normal font-bold tracking-normal">{shown.length} {shown.length === 1 ? "program" : "programs"}</h2>
         {(search || level) && <button type="button" onClick={() => { setSearch(""); setLevel(""); }} className="font-bold underline underline-offset-4">Clear filters</button>}
       </div>
       {shown.length ? (

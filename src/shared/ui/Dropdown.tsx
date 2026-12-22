@@ -111,7 +111,7 @@ export function Dropdown({ id, name, label, options, placeholder = "", defaultVa
         onKeyDown={onKey}
         className={`${className} flex items-center justify-between gap-3 pr-4 text-left ${open ? "border-ink" : ""}`}
       >
-        <span className={`truncate ${selected >= 0 ? "" : "text-ink/45"}`} title={selected >= 0 ? options[selected].label : undefined}>
+        <span className={`truncate ${selected >= 0 ? "" : "text-ink/60"}`} title={selected >= 0 ? options[selected].label : undefined}>
           {selected >= 0 ? (options[selected].short ?? options[selected].label) : placeholder}
         </span>
         <Chevron size={20} className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
